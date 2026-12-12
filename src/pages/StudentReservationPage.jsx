@@ -62,7 +62,6 @@ function StudentReservationPage() {
         onLogout={logout}
         accountType={accountType}
         isAuthenticated={isAuthenticated}
-        authMode="roles"
       />
 
       <main className="container" id="main-content">

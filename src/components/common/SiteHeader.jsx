@@ -111,25 +111,6 @@ function SiteHeader({
               </Button>
             )}
 
-            {!isAuthenticated && authMode === "roles" && (
-              <>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() => navigate("/login?role=student")}
-                >
-                  학생 로그인
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() => navigate("/teacher/login")}
-                >
-                  교사 로그인
-                </Button>
-              </>
-            )}
-
             {isAuthenticated && isTeacher && !teacherMode && (
               <Link className="header-link" to="/teacher">
                 예약 승인 관리
