@@ -24,7 +24,7 @@
   width: 100%;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  padding: var(--space-16) max(var(--page-padding), calc((100% - var(--page-width)) / 2));
+  padding: var(--space-16) 28px;
 }
 
 .brand {
@@ -37,8 +37,8 @@
 .brand-icon {
   display: grid;
   flex: 0 0 auto;
-  width: var(--space-48);
-  height: var(--space-48);
+  width: 40px;
+  height: 40px;
   place-items: center;
   border-radius: var(--radius-small);
   background: var(--primary);
@@ -60,7 +60,7 @@
 .brand-title {
   margin: 0;
   overflow-wrap: anywhere;
-  font-size: var(--section-size);
+  font-size: 1.125rem;
 }
 
 .header-menu,
@@ -87,6 +87,25 @@
   font-size: var(--body-size);
   font-weight: var(--medium);
   text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px 24px;
+  }
+
+  .header-menu {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
 }
 
 .nav-link {
@@ -117,6 +136,22 @@
   border-color: var(--primary);
   background: var(--primary-light);
   color: var(--primary-dark);
+}
+
+.header-actions[data-auth-mode="single"] .button--secondary {
+  min-width: 112px;
+}
+
+.header-actions[data-auth-mode="roles"] .button--secondary:first-child {
+  min-width: 124px;
+}
+
+.header-actions[data-auth-mode="roles"] .button--secondary:last-child {
+  min-width: 140px;
+}
+
+.header-actions[data-auth-mode="teacher"] .button--secondary {
+  min-width: 124px;
 }
 
 .user-badge {

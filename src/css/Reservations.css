@@ -1,0 +1,93 @@
+.my-page {
+  min-height: 100vh;
+}
+
+.my-content {
+  max-width: 920px;
+}
+
+.my-header {
+  margin-bottom: var(--space-32);
+}
+
+.my-header p {
+  margin: 0 0 var(--space-8);
+  color: var(--primary);
+  font-size: var(--small-size);
+  font-weight: var(--medium);
+}
+
+.my-header h2 {
+  margin: 0 0 var(--space-12);
+  font-size: var(--title-size);
+}
+
+.my-header span {
+  color: var(--sub-text);
+}
+
+.my-list {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.my-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-24);
+}
+
+.my-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.my-card strong,
+.my-card span,
+.my-card p {
+  display: block;
+}
+
+.my-card strong {
+  margin-bottom: var(--space-8);
+  font-size: var(--subtitle-size);
+}
+
+.my-card div > span {
+  color: var(--sub-text);
+  font-size: var(--small-size);
+}
+
+.my-card p {
+  margin: var(--space-8) 0 0;
+  color: var(--sub-text);
+}
+
+.my-status {
+  flex: 0 0 auto;
+  border: 1px solid var(--pending-border);
+  border-radius: var(--radius-round);
+  background: var(--pending-bg);
+  color: var(--pending);
+  padding: var(--space-8) var(--space-12);
+  text-align: center;
+  font-size: var(--small-size);
+  font-weight: var(--medium);
+}
+
+.my-status[data-status="ALLOW"] {
+  border-color: var(--available-border);
+  background: var(--available-bg);
+  color: var(--available);
+}
+
+.my-status[data-status="REFUSE"] {
+  border-color: var(--busy-border);
+  background: var(--busy-bg);
+  color: var(--busy);
+}

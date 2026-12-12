@@ -50,10 +50,10 @@
   --space-32: 32px;
   --space-48: 48px;
 
-  --page-width: 1240px;
+  --page-width: 1296px;
   --page-padding: var(--space-24);
 
-  --radius: 16px;
+  --radius: 12px;
   --radius-large: 24px;
   --radius-small: 12px;
   --radius-round: 999px;

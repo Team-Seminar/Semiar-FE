@@ -1,0 +1,78 @@
+.form {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+.auth-tabs .button {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.auth-tabs .button:hover:not(:disabled),
+.auth-tabs .auth-active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.form-help,
+.password-help {
+  margin: 0;
+  color: var(--sub-text);
+  font-size: var(--small-size);
+  line-height: var(--body-line);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.form-actions > .button {
+  flex: 1 1 140px;
+}
+
+.password-result {
+  display: grid;
+  gap: var(--space-12);
+  text-align: center;
+}
+
+.password-result h3,
+.password-result p {
+  margin: 0;
+}
+
+.password-box {
+  display: grid;
+  gap: var(--space-8);
+  border: 1px solid var(--available-border);
+  border-radius: var(--radius);
+  background: var(--available-bg);
+  padding: var(--space-24);
+}
+
+.password-label {
+  color: var(--sub-text);
+  font-size: var(--small-size);
+  font-weight: var(--medium);
+}
+
+.password-value {
+  color: var(--available);
+  font-family: var(--code-font);
+  font-size: var(--title-size);
+  font-weight: var(--bold);
+  letter-spacing: 0.16em;
+  line-height: var(--title-line);
+  overflow-wrap: anywhere;
+}

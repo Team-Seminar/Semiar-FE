@@ -1,0 +1,143 @@
+.rooms-section {
+  min-width: 0;
+}
+
+.rooms-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.rooms-title {
+  min-width: 0;
+}
+
+.rooms-title h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--section-size);
+}
+
+.rooms-desc,
+.rooms-count {
+  margin: 0;
+  color: var(--sub-text);
+  font-size: var(--small-size);
+}
+
+.rooms-count {
+  flex: 0 0 auto;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.room-card {
+  --room-color: var(--available);
+
+  display: grid;
+  gap: 0;
+  min-height: 180px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 20px 24px 16px;
+  transition: box-shadow var(--transition);
+}
+
+.room-card[data-status="pending"] {
+  --room-color: var(--pending);
+}
+
+.room-card[data-status="using"],
+.room-card[data-status="unavailable"] {
+  --room-color: var(--busy);
+}
+
+.room-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.room-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.room-state {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 30px;
+  border-radius: var(--radius-round);
+  background: var(--available-bg);
+  gap: 0;
+  color: var(--room-color);
+  padding: 0 10px;
+  font-size: var(--small-size);
+  font-weight: var(--medium);
+}
+
+.room-state[data-status="pending"] { background: var(--pending-bg); }
+.room-state[data-status="using"],
+.room-state[data-status="unavailable"] { background: var(--busy-bg); }
+
+.room-info {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 18px;
+}
+
+.room-info div {
+  display: grid;
+  gap: 2px;
+}
+
+.room-info span {
+  color: var(--sub-text);
+  font-size: var(--small-size);
+}
+
+.room-info strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--body-size);
+}
+
+.room-divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--border);
+}
+
+.room-actions {
+  display: block;
+}
+
+.room-detail-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--primary-dark);
+  padding: 8px 0 0;
+}
+
+.room-detail-link:hover:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--primary-dark);
+  text-decoration: underline;
+}

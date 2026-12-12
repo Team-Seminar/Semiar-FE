@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AUTH_ROLES } from "../../constants/seminar";
 import "../../css/SiteHeader.css";
 import Button from "./Button";
@@ -7,15 +7,16 @@ import Button from "./Button";
 function SiteHeader({
   eyebrow,
   title,
-  onOpenAuth,
   onLogout,
   accountType,
   isAuthenticated = false,
   teacherMode = false,
+  authMode = "single",
 }) {
   const isStudent = accountType === AUTH_ROLES.STUDENT;
   const isTeacher = accountType === AUTH_ROLES.TEACHER;
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
     <>
@@ -46,7 +47,7 @@ function SiteHeader({
                 >
                   승인 관리
                 </NavLink>
-                <Link className="nav-link" to="/teacher#rooms">
+                <Link className="nav-link" to="/teacher/rooms">
                   공간 관리
                 </Link>
               </>
@@ -64,34 +65,65 @@ function SiteHeader({
                 >
                   세미나실
                 </NavLink>
-                <Link
-                  className={`nav-link ${location.pathname === "/reservations" ? "nav-active" : ""}`.trim()}
-                  to="/reservations"
-                >
-                  내 예약
-                </Link>
+                {isStudent && (
+                  <>
+                    <Link
+                      className={`nav-link ${location.pathname === "/student" ? "nav-active" : ""}`.trim()}
+                      to="/student"
+                    >
+                      학생 홈
+                    </Link>
+                    <Link
+                      className={`nav-link ${location.pathname === "/reservations" ? "nav-active" : ""}`.trim()}
+                      to="/reservations"
+                    >
+                      내 예약
+                    </Link>
+                  </>
+                )}
               </>
             )}
           </nav>
 
           <div
             className="header-actions"
+            data-auth-mode={authMode}
             role="group"
             aria-label="사용자 메뉴"
           >
-            {!isAuthenticated && (
+            {!isAuthenticated && authMode === "single" && (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => navigate("/login")}
+              >
+                로그인
+              </Button>
+            )}
+
+            {!isAuthenticated && authMode === "teacher" && (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => navigate("/teacher/login")}
+              >
+                교사 로그인
+              </Button>
+            )}
+
+            {!isAuthenticated && authMode === "roles" && (
               <>
                 <Button
                   type="button"
                   variant="secondary"
-                  onClick={() => onOpenAuth("student-login")}
+                  onClick={() => navigate("/login?role=student")}
                 >
                   학생 로그인
                 </Button>
                 <Button
                   type="button"
                   variant="secondary"
-                  onClick={() => onOpenAuth("teacher-login")}
+                  onClick={() => navigate("/teacher/login")}
                 >
                   교사 로그인
                 </Button>
