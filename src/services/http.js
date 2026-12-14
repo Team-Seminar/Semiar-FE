@@ -23,6 +23,7 @@ export async function request(path, { method = "GET", body, token } = {}) {
     }
     return json?.data;
 }
+
 export function wakeServer() {
     fetch(BASE_URL, { mode: "no-cors" }).catch(() => {});
 }
