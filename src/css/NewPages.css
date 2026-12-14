@@ -491,3 +491,8 @@
     margin-bottom: 10px;
   }
 }
+
+.review-card .summary-list + .button,
+.review-card .summary-list + button {
+  margin-top: var(--space-16);
+}

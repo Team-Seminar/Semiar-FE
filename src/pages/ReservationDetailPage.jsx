@@ -66,6 +66,12 @@ function ReservationDetailPage() {
             <dd>{reservation.time}교시</dd>
             <dt>사용 사유</dt>
             <dd>{reservation.reason || "-"}</dd>
+            {reservation.password && (
+                <>
+                  <dt>인증번호</dt>
+                  <dd className="reservation-password">{reservation.password}</dd>
+                </>
+            )}
           </dl>
           {status === "REFUSE" && (
             <p className="notice-box danger">

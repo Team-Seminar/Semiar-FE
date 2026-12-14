@@ -53,7 +53,7 @@ export function SeminarProvider({ children }) {
     const [classroomResult, reservationResult] =
       await Promise.allSettled([
         getClassrooms(),
-        getReservations(),
+        getReservations(undefined, token),
       ]);
 
     if (requestId !== latestRequestId.current) return;
