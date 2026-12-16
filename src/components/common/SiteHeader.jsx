@@ -48,7 +48,7 @@ function SiteHeader({
                   승인 관리
                 </NavLink>
                 <Link className="nav-link" to="/teacher/rooms">
-                  공간 관리
+                  공간 현황
                 </Link>
               </>
             ) : (
